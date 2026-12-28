@@ -1,19 +1,22 @@
-MarmiteZ v0.1.9 (Alpha)
+MarmiteZ v0.1.10 (Alpha)
 
 ## What's new
 
-- Added a pinned MetaMarmite/Spoolie direct-query fallback (`144.76.95.168:7018` Nyheim, `5.9.109.204:14818` Ibiza, `45.59.162.29:2303` Eden XL). If the DZSA master feed temporarily drops one of them, MarmiteZ queries it directly and merges it into the server list, while keeping the strict name-based Featured rule (`[MARMITE]`, `[SPOOLIE]`, `[SPOOLIES]`).
-- The running MarmiteZ version (`Version v0.1.9`) is now shown clearly in the Settings header and the Updates section, without needing to click Check for updates first.
+- Fixed Windows **Install update silently** so it no longer closes MarmiteZ without installing:
+  - Replaced the mutually exclusive `CREATE_NO_WINDOW | DETACHED_PROCESS` spawn flags with `CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP` and `-NonInteractive`.
+  - Properly quoted the MSI installer path for `msiexec.exe`, fixing temp paths that contain spaces, and added verbose MSI logging.
+  - Matched the installer type to the current installation mode: the NSIS `.exe` with `/S` for per-user Local AppData installs, and the elevated `.msi` for per-machine Program Files installs.
+  - Delayed `app.exit(0)` by about 300 ms so the updater initializes cleanly, waits for handles to settle, and always relaunches MarmiteZ afterwards.
 
 ## Downloads
 
-- **MarmiteZ_0.1.9_x64_en-US.msi**: Windows MSI installer (.msi), 3.9 MB
-- **MarmiteZ_0.1.9_x64-setup.exe**: Windows installer (.exe), 2.9 MB
+- **MarmiteZ_0.1.10_x64_en-US.msi**: Windows MSI installer (.msi), 3.9 MB
+- **MarmiteZ_0.1.10_x64-setup.exe**: Windows installer (.exe), 2.9 MB
 
 ## Links
 
 - Product page: https://www.metamarmite.com/marmitez/
-- Changelog for this version: https://www.metamarmite.com/marmitez-0-1-9/
+- Changelog for this version: https://www.metamarmite.com/marmitez-0-1-10/
 
 ## Note
 
