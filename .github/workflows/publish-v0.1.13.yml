@@ -36,7 +36,6 @@ jobs:
           set -euo pipefail
           if gh release view v0.1.13 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release edit v0.1.13 --repo "$GITHUB_REPOSITORY" --title "MarmiteZ v0.1.13 (Alpha)" --notes-file release-notes.md --latest
-            gh release upload v0.1.13 dist/MarmiteZ_0.1.13_x64-setup.exe dist/MarmiteZ_0.1.13_x64_en-US.msi --repo "$GITHUB_REPOSITORY" --clobber
           else
             gh release create v0.1.13 dist/MarmiteZ_0.1.13_x64_en-US.msi dist/MarmiteZ_0.1.13_x64-setup.exe \
               --repo "$GITHUB_REPOSITORY" \
