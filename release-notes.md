@@ -2,7 +2,7 @@ MarmiteZ v0.1.13 (Alpha)
 
 ## What's new
 
-- Turn the favorite button gold with a larger star when a server is favorited, and leave rows and Featured cards unhighlighted. This replaces the full-row gold highlight from v0.1.13.
+- Turn the favorite button gold with a larger star when a server is favorited, and leave rows and Featured cards unhighlighted. This replaces the full-row gold highlight from v0.1.12.
 
 ## Downloads
 
