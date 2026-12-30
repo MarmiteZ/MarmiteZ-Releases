@@ -1,19 +1,19 @@
-MarmiteZ v1.0.5
+MarmiteZ v1.0.6
 
 ## What's new
 
-- Enforced single-instance behavior: launching MarmiteZ while it is already running (including when minimized to the system tray) now restores and focuses the existing window instead of opening a second copy, and forwards marmitez:// join links to it.
-- Tuned default server list column widths and pinned the Join button to the right side so it always stays visible when resizing the window.
+- Added a top-right 6-language flag switcher (English, Español, Français, Deutsch, Português, 日本語) with inline SVG flags, instant translation across all screens, and saved language preference.
+- Updated release and auto-updater URLs to the new MarmiteZ GitHub organization.
 
 ## Downloads
 
-- **MarmiteZ_1.0.5_x64_en-US.msi**: Windows MSI installer (.msi), 4.2 MB
-- **MarmiteZ_1.0.5_x64-setup.exe**: Windows installer (.exe), 3.1 MB
+- **MarmiteZ_1.0.6_x64_en-US.msi**: Windows MSI installer (.msi), 4.3 MB
+- **MarmiteZ_1.0.6_x64-setup.exe**: Windows installer (.exe), 3.1 MB
 
 ## Links
 
 - Product page: https://www.metamarmite.com/marmitez/
-- Changelog for this version: https://www.metamarmite.com/marmitez-1-0-5/
+- Changelog for this version: https://www.metamarmite.com/marmitez-1-0-6/
 
 ## Note
 
