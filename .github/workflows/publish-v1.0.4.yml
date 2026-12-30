@@ -1,0 +1,47 @@
+name: Publish v1.0.4
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/publish-v1.0.4.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild and verify installers
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cat payload/exe.part.* | base64 -d > dist/MarmiteZ_1.0.4_x64-setup.exe
+          cat payload/msi.part.* | base64 -d > dist/MarmiteZ_1.0.4_x64_en-US.msi
+          echo "8a75b2eab4edf8e1965bdf888b0fd54bf811f472e8319f948377b6ab950147a2  dist/MarmiteZ_1.0.4_x64-setup.exe" | sha256sum -c
+          echo "fa05171a717a3a4f22841b7fe4754eb9e63b22653c82bb40fff3bdf0c0604bc1  dist/MarmiteZ_1.0.4_x64_en-US.msi" | sha256sum -c
+          test "$(stat -c%s dist/MarmiteZ_1.0.4_x64-setup.exe)" = "3104690"
+          test "$(stat -c%s dist/MarmiteZ_1.0.4_x64_en-US.msi)" = "4214784"
+          ls -l dist
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit v1.0.4 --repo "$GITHUB_REPOSITORY" --title "MarmiteZ v1.0.4" --notes-file release-notes.md --latest
+            gh release upload v1.0.4 dist/MarmiteZ_1.0.4_x64-setup.exe dist/MarmiteZ_1.0.4_x64_en-US.msi --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create v1.0.4 dist/MarmiteZ_1.0.4_x64_en-US.msi dist/MarmiteZ_1.0.4_x64-setup.exe \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "MarmiteZ v1.0.4" \
+              --notes-file release-notes.md \
+              --latest
+          fi
+          gh release view v1.0.4 --repo "$GITHUB_REPOSITORY"
